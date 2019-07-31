@@ -86,13 +86,13 @@ for REG in `seq 1 20`
 do
 mapshaper\
     -i topojson/limits_IT_municipalities.topo.json \
-    -filter reg_code_num==$REG \
-    -dissolve prov_code + \
-    -rename-layers comuni,province target=1,2 \
-    -filter-fields cod_pro,cod_com,denominazione target=comuni \
-    -o topojson/limits_R${REG}_all.topo.json bbox format=topojson target=province,comuni
-    -o topojson/limits_R${REG}_provinces.topo.json bbox format=topojson target=province
-    -o topojson/limits_R${REG}_municipalities.topo.json bbox format=topojson target=comuni
+    -filter reg_istat_code_num==$REG \
+    -dissolve prov_istat_code + \
+      copy-fields=prov_name,prov_istat_code_num,prov_acr,reg_name,reg_istat_code,reg_istat_code_num name=provinces \
+    -rename-layers municipalities,provinces target=1,2 \
+    -o topojson/limits_R${REG}_all.topo.json bbox format=topojson target=provinces,municipalities \
+    -o topojson/limits_R${REG}_provinces.topo.json bbox format=topojson target=provinces \
+    -o topojson/limits_R${REG}_municipalities.topo.json bbox format=topojson target=municipalities
 done
 ```
 
