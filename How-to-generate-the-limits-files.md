@@ -109,9 +109,9 @@ for PROV in `seq 1 111`
 do
 mapshaper\
     -i topojson/limits_IT_municipalities.topo.json \
-    -filter prov_istat_code==$PROV \
+    -filter prov_istat_code_num==$PROV \
     -rename-layers municipalities target=1 \
-    -o topojson/limits_P_${PROV}_municipalities.topo.json bbox format=topojson target=comuni
+    -o topojson/limits_P_${PROV}_municipalities.topo.json bbox format=topojson
 done
 ```
 
