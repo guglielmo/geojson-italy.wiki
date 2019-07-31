@@ -5,7 +5,7 @@ Aggregate layers are generated from this file, by *dissolving* the areas having 
 
 As a *prerequisite*, install the [mapshaper client](https://github.com/mbloch/mapshaper)
 
-The `limits_IT_municipalities.geojson` file is a geojson file (one layer), produced out of [OPDM](https://service.opdm.openpolis.io) database, so that the following metadata are exported, along with the
+The `limits_IT_municipalities.geojson` file is a geojson file (one layer), produced out of the [OPDM](https://service.opdm.openpolis.io) database, so that the following metadata are exported, along with the
 geographic coordinates:
 - `name` - the name of the municipality
 - `com_catasto_code` - the cadraste code (H501)
