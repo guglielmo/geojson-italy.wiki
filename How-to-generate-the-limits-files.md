@@ -29,15 +29,15 @@ This section describes how to generate the `topojson` files.
 The following command will transform the original file into `topojson`, 
 with a **simplification** of 5%, and retaining all the meta information.
 
-| origin                            | destination                 |
-| --------------------------------- | ---------------------------:|
-| limits_IT_municipalities.geojson  | limits_it_comuni.topo.json  |
+| origin                            | destination                        |
+| --------------------------------- | ----------------------------------:|
+| limits_IT_municipalities.geojson  | limits_it_municipalities.topo.json |
 
 ```
 mapshaper\
     -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
     -simplify 5% weighted \
-    -o topojson/limits_IT_comuni.topo.json bbox format=topojson
+    -o topojson/limits_it_municipalities.topo.json bbox format=topojson
 ```
 Increase the percentage to increase limits *precision* (and size, accordingly).
 
