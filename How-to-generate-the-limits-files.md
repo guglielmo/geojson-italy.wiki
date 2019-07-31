@@ -120,43 +120,43 @@ This section describes how to generate the `geojson` files.
 
 ### National limits (regions and provinces)
 
-| origin             | destination             |
-| ------------------ | -----------------------:|
-| oc_comuni.geojson  | limits_it_province.json |
-| oc_comuni.geojson  | limits_it_regioni.json  |
+| origin                            | destination              |
+| --------------------------------- | ------------------------:|
+| limits_IT_municipalities.geojson  | limits_IT_provinces.json |
+| limits_IT_municipalities.geojson  | limits_IT_regions.json   |
 
 ```
-for LAYER in comuni province regioni
-do
-  mapshaper \
-    -i oc_comuni.geojson -clean encoding=utf8 \
-    -rename-layers comuni \
-    -dissolve cod_pro + copy-fields=cod_reg name=province \
-    -target comuni \
-    -dissolve cod_reg + name=regioni \
-    -o geojson/limits_it_$LAYER.geojson bbox format=geojson target=$LAYER
-done
+mapshaper \
+    -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
+    -rename-layers municipalities \
+    -dissolve prov_istat_code + \
+      copy-fields=prov_name,prov_istat_code_num,prov_acr,reg_name,reg_istat_code,reg_istat_code_num name=provinces \
+    -target 1 \
+    -dissolve reg_istat_code + \
+      copy-fields=reg_name,reg_istat_code_num name=regions \
+    -target 1  \
+    -o geojson/limits_IT_provinces.geojson bbox format=geojson target=provinces \
+    -o geojson/limits_IT_regions.geojson bbox format=geojson target=regions
 ```
 
 ### 20 regional limits
 
-| origin                         | destination                |
-| ------------------------------ | --------------------------:|
-| oc_comuni.geojson              | limits_R*_province.geojson |
-| oc_comuni.geojson              | limits_R*_regioni.geojson  |
+| origin                      | destination                      |
+| --------------------------- | --------------------------------:|
+| limits_IT_provinces.geojson | limits_R*_provinces.geojson      |
+| limits_IT_provinces.geojson | limits_R*_municipalities.geojson |
 
 ```
-for LAYER in province comuni
+for REG in `seq 1 20`
 do 
-  for REG in `seq 1 20`
-  do mapshaper \
-    -i oc_comuni.geojson \
-    -filter cod_reg==$REG \
-    -dissolve cod_pro + \
-    -rename-layers comuni,province target=1,2 \
-    -filter-fields cod_pro,cod_com,denominazione target=comuni \
-    -o geojson/limits_R${REG}_${LAYER}.geojson bbox format=geojson target=${LAYER}
-  done
+  mapshaper \
+    -i geojson/limits_IT_provinces.geojson \
+    -filter reg_istat_code_num==$REG \
+    -dissolve prov_istat_code + \
+      copy-fields=prov_name,prov_istat_code_num,prov_acr,reg_name,reg_istat_code,reg_istat_code_num name=provinces \
+    -rename-layers municipalities,provinces target=1,2 \
+    -o geojson/limits_R_${REG}_provinces.geojson bbox format=topojson target=provinces \
+    -o geojson/limits_R_${REG}_municipalities.geojson bbox format=topojson target=municipalities
 done
 ```
 
