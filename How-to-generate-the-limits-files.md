@@ -56,7 +56,7 @@ Each layer (and file) will have the useful metadata.
 
 ```
 mapshaper \
-    -i topojson/limits_IT_municipalities.topo.json \
+    -i topojson/limits_IT_municipalities.topo.json -clean encoding=utf8 \
     -rename-layers municipalities \
     -dissolve prov_istat_code + \
       copy-fields=prov_name,prov_istat_code_num,prov_acr,reg_name,reg_istat_code,reg_istat_code_num name=provinces \
@@ -150,7 +150,7 @@ mapshaper \
 for REG in `seq 1 20`
 do 
   mapshaper \
-    -i geojson/limits_IT_provinces.geojson \
+    -i geojson/limits_IT_provinces.geojson -clean encoding=utf8 \
     -filter reg_istat_code_num==$REG \
     -dissolve prov_istat_code + \
       copy-fields=prov_name,prov_istat_code_num,prov_acr,reg_name,reg_istat_code,reg_istat_code_num name=provinces \
