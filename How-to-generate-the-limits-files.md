@@ -35,7 +35,7 @@ with a **simplification** of 5%, and retaining all the meta information.
 mapshaper\
     -i comuni.geojson -clean encoding=utf8 \
     -simplify 5% weighted \
-    -o topojson/limits_it_municipalities.topo.json bbox format=topojson
+    -o topojson/limits_IT_municipalities.topo.json bbox format=topojson
 ```
 Increase the percentage to increase limits *precision* (and size, accordingly).
 
