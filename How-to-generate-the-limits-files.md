@@ -1,11 +1,13 @@
-All files can be generated, starting from the original `geojson/limits_IT_municipalities.geojson`, 
+All files can be generated, starting from the original `comuni.geojson`,
 or another similar in format, produced by you.
+
+The file is kept in the root directory, to avoid accidental removal.
 
 Aggregate layers are generated from this file, by *dissolving* the areas having a common provincial or regional code.
 
 As a *prerequisite*, install the [mapshaper client](https://github.com/mbloch/mapshaper)
 
-The `limits_IT_municipalities.geojson` file is a geojson file (one layer), produced out of the [OPDM](https://service.opdm.openpolis.io) database, so that the following metadata are exported, along with the
+The `comuni.geojson` file is a geojson file (one layer), produced out of the [OPDM](https://service.opdm.openpolis.io) database, so that the following metadata are exported, along with the
 geographic coordinates:
 - `name` - the name of the municipality
 - `com_catasto_code` - the cadraste code (H501)
@@ -30,6 +32,7 @@ The following command will transform the original file into `topojson`,
 with a **simplification** of 5%, and retaining all the meta information.
 
 ```
+cp comuni.geojson geojson/limits_IT_municipalities.geojson
 mapshaper\
     -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
     -simplify 5% weighted \
