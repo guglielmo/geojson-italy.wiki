@@ -124,6 +124,6 @@ do
   mapshaper \
     -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
     -filter prov_istat_code_num==$PROV \
-    -o geojson/limits_R_${PROV}_municipalities.geojson bbox format=geojson
+    -o geojson/limits_P_${PROV}_municipalities.geojson bbox format=geojson
 done
 ```
