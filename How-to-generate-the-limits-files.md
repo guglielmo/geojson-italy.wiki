@@ -29,10 +29,6 @@ This section describes how to generate the `topojson` files.
 The following command will transform the original file into `topojson`, 
 with a **simplification** of 5%, and retaining all the meta information.
 
-| origin                            | destination                        |
-| --------------------------------- | ----------------------------------:|
-| limits_IT_municipalities.geojson  | limits_it_municipalities.topo.json |
-
 ```
 mapshaper\
     -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
@@ -45,14 +41,6 @@ Increase the percentage to increase limits *precision* (and size, accordingly).
 ### National layers
 This will generate a single file containing three layers (comuni, province, regioni), 
 plus two layers with provinces and regions.
-
-Each layer (and file) will have the useful metadata.
-
-| origin                             | destination                    |
-| ---------------------------------- | ------------------------------:|
-| limits_IT_municipalities.topo.json | limits_IT_all.topo.json        |
-| limits_IT_municipalities.topo.json | limits_IT_provinces.topo.json  |
-| limits_IT_municipalities.topo.json | limits_IT_regions.topo.json    |
 
 ```
 mapshaper \
@@ -69,17 +57,7 @@ mapshaper \
     -o topojson/limits_IT_provinces.topo.json bbox format=topojson target=provinces 
 ```
 
-The metadata in each layer/file:
-- municipalities (all fields of the original `limits_IT_municipalities.geojson`)
-- province (`prov_name`, `prov_istat_code`, `prov_istat_code_num`, `prov_acr`, 
-  `reg_name`, `reg_istat_code`, `reg_istat_code_num`)
-- regioni (`reg_name`, `reg_istat_code_num`, `reg_code`)
-
 ### 20 regional limits
-
-| origin                             | destination                              |
-| ---------------------------------- | ----------------------------------------:|
-| limits_IT_municipalities.topo.json | limits_R_{code}_municipalities.topo.json |
 
 ```
 for REG in `seq 1 20`
@@ -92,10 +70,6 @@ done
 ```
 
 ### Provincial limits
-
-| origin                             | destination                               |
-| ---------------------------------- | -----------------------------------------:|
-| limits_IT_municipalities.topo.json | limits_P_{code}_municipalities.topo.json  |
 
 ```
 for PROV in `seq 1 111`
@@ -113,11 +87,6 @@ This section describes how to generate the `geojson` files.
 
 ### National limits (regions and provinces)
 
-| origin                            | destination              |
-| --------------------------------- | ------------------------:|
-| limits_IT_municipalities.geojson  | limits_IT_provinces.json |
-| limits_IT_municipalities.geojson  | limits_IT_regions.json   |
-
 ```
 mapshaper \
     -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
@@ -134,10 +103,6 @@ mapshaper \
 
 ### 20 regional limits
 
-| origin                      | destination                            |
-| --------------------------- | --------------------------------------:|
-| limits_IT_provinces.geojson | limits_R_{code}_municipalities.geojson |
-
 ```
 for REG in `seq 1 20`
 do 
@@ -149,10 +114,6 @@ done
 ```
 
 ### Provincial limits
-
-| origin                           | destination                             |
-| -------------------------------- | ---------------------------------------:|
-| limits_IT_municipalities.geojson | limits_P_{code}_municipalities.geojson  |
 
 ```
 for PROV in `seq 1 111`
