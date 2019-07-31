@@ -77,9 +77,11 @@ The metadata in each layer/file:
 
 ### 20 regional limits
 
-| origin                             | destination                      |
-| ---------------------------------- | --------------------------------:|
-| limits_IT_municipalities.topo.json | limits_R_{code}_{name}.topo.json |
+| origin                             | destination                              |
+| ---------------------------------- | ----------------------------------------:|
+| limits_IT_municipalities.topo.json | limits_R_{code}_all.topo.json            |
+| limits_IT_municipalities.topo.json | limits_R_{code}_provinces.topo.json      |
+| limits_IT_municipalities.topo.json | limits_R_{code}_municipalities.topo.json |
 
 ```
 for REG in `seq 1 20`
@@ -90,32 +92,28 @@ mapshaper\
     -dissolve prov_istat_code + \
       copy-fields=prov_name,prov_istat_code_num,prov_acr,reg_name,reg_istat_code,reg_istat_code_num name=provinces \
     -rename-layers municipalities,provinces target=1,2 \
-    -o topojson/limits_R${REG}_all.topo.json bbox format=topojson target=provinces,municipalities \
-    -o topojson/limits_R${REG}_provinces.topo.json bbox format=topojson target=provinces \
-    -o topojson/limits_R${REG}_municipalities.topo.json bbox format=topojson target=municipalities
+    -o topojson/limits_R_${REG}_all.topo.json bbox format=topojson target=provinces,municipalities \
+    -o topojson/limits_R_${REG}_provinces.topo.json bbox format=topojson target=provinces \
+    -o topojson/limits_R_${REG}_municipalities.topo.json bbox format=topojson target=municipalities
 done
 ```
 
 ### Provincial limits
 
-| origin                         | destination         |
-| ------------------------------ | -------------------:|
-| oc_comuni.simplified.topo.json | limits_P*.topo.json |
+| origin                             | destination                               |
+| ---------------------------------- | -----------------------------------------:|
+| limits_IT_municipalities.topo.json | limits_P_{code}_municipalities.topo.json  |
 
 ```
 for PROV in `seq 1 111`
 do
 mapshaper\
-    -i topojson/oc_comuni.simplified.topo.json \
-    -filter cod_pro==$PROV \
-    -dissolve cod_pro + \
-    -rename-layers comuni target=1 \
-    -filter-fields cod_com,denominazione target=comuni \
-    -o topojson/limits_P${PROV}.topo.json bbox format=topojson target=comuni
+    -i topojson/limits_IT_municipalities.topo.json \
+    -filter prov_istat_code==$PROV \
+    -rename-layers municipalities target=1 \
+    -o topojson/limits_P_${PROV}_municipalities.topo.json bbox format=topojson target=comuni
 done
 ```
-The `limits_P*.topo.json` files have a single layer:
-- comuni (`cod_com`, `cod_pro`, `cod_reg`, `denominazione`)
 
 ## Geojson
 This section describes how to generate the `geojson` files.
