@@ -5,7 +5,8 @@ Aggregate layers are generated from this file, by *dissolving* the areas having 
 
 As a *prerequisite*, install the [mapshaper client](https://github.com/mbloch/mapshaper)
 
-The `limits_IT_municipalities.geojson` file is a geojson file (one layer), each geographic area has these metadata:
+The `limits_IT_municipalities.geojson` file is a geojson file (one layer), produced out of [OPDM](https://service.opdm.openpolis.io) database, so that the following metadata are exported, along with the
+geographic coordinates:
 - `name` - the name of the municipality
 - `com_catasto_code` - the cadraste code (H501)
 - `com_istat_code` - the ISTAT code, as text (zero-padded)
@@ -22,16 +23,7 @@ The `limits_IT_municipalities.geojson` file is a geojson file (one layer), each 
 - `reg_istat_code_num` - parent region ISTAT code, as number
 
 ## Topojson
-This will generate the folloing `topojson` files:
-- `topojson/limits_it_all.topo.json` - all municipalities, provinces and regions (3 layers), ~4MB
-- `topojson/limits_it_municipalities.topo.json` - all italian municipalities (1 layer), ~4MB
-- `topojson/limits_it_provinces.topo.json` - all italian provinces (1 layer)
-- `topojson/limits_it_regions.topo.json` - all italian regions (1 layer)
-- `topojson/limits_R_{code}_{name}.topo.json` - all municipalities in a region
-- `topojson/limits_P_{code}_{name}.topo.json` - all munitipalities in a province
-
-These files are **simplified**, **smaller**, but **less precise**, and contains **a lot less vectors** than the corresponding `geojson` files, can contain **many layers**, and can be used in compatible map visualisers ([leaflet](https://webkid.io/blog/maps-with-leaflet-and-topojson/), [d3](https://bl.ocks.org/almccon/410b4eb5cad61402c354afba67a878b8), mapshaper).
-
+This section describes how to generate the `topojson` files.
 
 ### Complete municipalities list in simplified topojson
 The following command will transform the original file into `topojson`, 
@@ -124,12 +116,7 @@ The `limits_P*.topo.json` files have a single layer:
 - comuni (`cod_com`, `cod_pro`, `cod_reg`, `denominazione`)
 
 ## Geojson
-The following files are produced:
-- `geojson/limits_IT_municipalities.geojson` - all italian municipalities, ~40MB
-- `geojson/limits_IT_provinces.geojson` - all italian provinces
-- `geojson/limits_IT_regions.geojson` - all italian regions
-- `geojson/limits_R_{code}_{name}.geojson` - all municipalities in a region
-- `geojson/limits_P__{code}_{name}.geojson` - all munitipalities in a province
+This section describes how to generate the `geojson` files.
 
 ### National limits (regions and provinces)
 
