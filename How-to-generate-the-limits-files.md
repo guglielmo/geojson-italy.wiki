@@ -34,7 +34,7 @@ with a **simplification** of 5%, and retaining all the meta information.
 ```
 cp comuni.geojson geojson/limits_IT_municipalities.geojson
 mapshaper\
-    -i geojson/limits_IT_municipalities.geojson -clean encoding=utf8 \
+    -i comuni.geojson -clean encoding=utf8 \
     -simplify 5% weighted \
     -o topojson/limits_it_municipalities.topo.json bbox format=topojson
 ```
